@@ -39,11 +39,12 @@ class EditorTemplatesTest {
         assertEquals(12, level.gridWidth)
         assertEquals(8, level.gridHeight)
         assertTrue(level.rows.all { it.length == 12 })
-        assertEquals(10, level.boss.x)
-        assertEquals(6, level.boss.y)
+        val boss = level.boss ?: error("boss missing")
+        assertEquals(10, boss.x)
+        assertEquals(6, boss.y)
         assertEquals(1, level.signs.size)
         assertEquals("保留", level.signs[0].textZh)
-        assertTrue(level.boss.x in 0 until level.gridWidth - 1)
+        assertTrue(boss.x in 0 until level.gridWidth - 1)
     }
 
     @Test
