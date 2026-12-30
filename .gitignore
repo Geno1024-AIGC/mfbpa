@@ -12,3 +12,6 @@ captures/
 *.keystore
 *.jks
 *.keystore.base64
+
+# Local asset-pack override hook: never committed, never bundled into APK
+/asset-pack/
