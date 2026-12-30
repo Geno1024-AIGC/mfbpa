@@ -54,7 +54,7 @@ class RepositoriesHelperTest {
         val base = com.geno1024.ai.mfbpa.game.campaign.Campaign.get("1-22")!!
         val parsed = LevelData.fromJson(base.toJsonString())
         assertEquals(base.id, parsed.id)
-        assertEquals(base.grid, parsed.grid)
+        assertEquals(base.rows, parsed.rows)
         assertEquals(base.boss, parsed.boss)
         assertEquals(base.signs, parsed.signs)
         assertTrue(parsed.validate().isEmpty())
