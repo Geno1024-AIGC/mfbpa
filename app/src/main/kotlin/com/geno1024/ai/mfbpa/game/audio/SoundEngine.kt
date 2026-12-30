@@ -186,7 +186,7 @@ class SoundEngine(private val context: Context) {
             is GameEvent.SwitchToggled -> playThrottled(SfxLibrary.SWITCH_TOGGLE, 80L)
             is GameEvent.SwitchFrozen -> playThrottled(SfxLibrary.SWITCH_FREEZE, 80L)
             is GameEvent.HedgehogKilled -> playThrottled(SfxLibrary.HEDGEHOG_DIE, 60L)
-            is GameEvent.BossDamaged -> playThrottled(SfxLibrary.BOSS_HIT, 80L)
+            is GameEvent.BossDamaged -> if (event.hpLeft <= 0) playThrottled(SfxLibrary.BOSS_DIE, 300L) else playThrottled(SfxLibrary.BOSS_HIT, 80L)
             is GameEvent.Dispelled -> playThrottled(SfxLibrary.DISPEL, 100L)
             GameEvent.Buzz -> playThrottled(SfxLibrary.BUZZ, 120L)
             is GameEvent.Death -> {
