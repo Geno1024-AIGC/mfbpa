@@ -1217,7 +1217,7 @@ class GameEngine(val level: LevelData) {
             status = Status.WARPED
             statusTick = tickCount
             warpTargetId = level.warpTo
-            emit(GameEvent.Warp(level.warpTo!!))
+            emit(GameEvent.Warp(level.warpTo))
         }
     }
 
