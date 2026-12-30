@@ -119,6 +119,12 @@ class GameView @JvmOverloads constructor(
         }
     }
 
+    /** Clears cached override PNGs so files newly pushed over adb are picked up immediately. */
+    fun refreshAssetOverrides() {
+        overrideBitmapCache.clear()
+        invalidate()
+    }
+
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         running = true

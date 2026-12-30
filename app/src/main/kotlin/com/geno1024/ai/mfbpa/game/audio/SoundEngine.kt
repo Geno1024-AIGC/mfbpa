@@ -57,6 +57,7 @@ class SoundEngine(private val context: Context) {
     private var bgmPath: String? = null
     private var currentTheme: Theme? = null
     private var bgmPausedByLifecycle = false
+    private var bgmPausedByGame = false
     private var bgmSuppressedByEndState = false
 
     @Volatile
@@ -131,8 +132,29 @@ class SoundEngine(private val context: Context) {
         applyBgmPlaybackState()
     }
 
+    /** In-game pause menu toggle (does not re-scan override files). */
+    fun setGamePaused(paused: Boolean) {
+        bgmPausedByGame = paused
+        applyBgmPlaybackState()
+    }
+
+    /** Stops BGM completely when leaving gameplay back to menus. */
+    fun stopMusic() {
+        bgmGeneration.incrementAndGet()
+        bgmPath = null
+        bgmPausedByGame = false
+        mainHandler.post { releaseBgmPlayer() }
+    }
+
     fun handleEvents(events: List<GameEvent>) {
-        if (!sfxEnabled || events.isEmpty() || released) return
+        if (events.isEmpty() || released) return
+        // End-state music suppression applies even when SFX are muted.
+        for (event in events) {
+            if (event is GameEvent.Death || event is GameEvent.Win || event is GameEvent.Warp) {
+                suppressBgmForEndState()
+            }
+        }
+        if (!sfxEnabled) return
         // Deduplicate simultaneous same-type effects in one frame (chain blasts, multi-coins).
         val seenKinds = HashSet<String>()
         for (event in events) {
@@ -384,7 +406,7 @@ class SoundEngine(private val context: Context) {
         mainHandler.post {
             if (released) return@post
             val mp = bgmPlayer ?: return@post
-            val shouldPlay = musicEnabled && !bgmPausedByLifecycle && !bgmSuppressedByEndState
+            val shouldPlay = musicEnabled && !bgmPausedByLifecycle && !bgmPausedByGame && !bgmSuppressedByEndState
             runCatching {
                 if (shouldPlay && bgmPrepared && !mp.isPlaying) {
                     mp.start()
